@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Vivaha Jewellery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            padding-top: 80px;
+            background-color: #2e1133;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* HEADER STYLES */
+        .header {
+            background-color: black;
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .title {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* NAVIGATION STYLES */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease;
+            letter-spacing: 0.5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .main-nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Underline effect on hover */
+        .main-nav a:not(.dropdown > a)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:not(.dropdown > a):hover::after {
+            width: 100%;
+        }
+
+        /* DROPDOWN STYLES */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #000;
+            min-width: 180px;
+            box-shadow: 0px 8px 16px 0px rgba(212, 175, 55, 0.2);
+            z-index: 1001;
+            padding: 10px 0;
+            top: 100%;
+            left: 0;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: #d4af37;
+            padding-left: 25px;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown > a::after {
+            content: " ▼";
+            font-size: 0.7rem;
+            margin-left: 5px;
+            color: #d4af37;
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.98);
+            z-index: 999;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 16px;
+        }
+
+        .mobile-dropdown > a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-dropdown-content {
+            display: none;
+            padding-left: 20px;
+        }
+
+        .mobile-dropdown.active .mobile-dropdown-content {
+            display: block;
+        }
+
+        /* PAGE HERO SECTION */
+        .page-hero {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .page-hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .page-hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 100%;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .page-hero-title {
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            text-transform: uppercase;
+            color: #d4af37;
+        }
+
+        .page-hero-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* BREADCRUMB NAVIGATION */
+        .breadcrumb {
+            padding: 20px 50px;
+            background-color: rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .breadcrumb-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .breadcrumb-links a {
+            color: #d4af37;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb-links a:hover {
+            color: #fff;
+        }
+
+        .breadcrumb-links span {
+            margin: 0 5px;
+        }
+
+        /* PAGE CONTENT */
+        .page-content {
+            padding: 0 50px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* CONTACT PAGE SPECIFIC STYLES */
+        .contact-section {
+            margin-bottom: 80px;
+        }
+
+        /* NEW: Horizontal Layout for Contact Form and Clickable Images */
+        .horizontal-contact-container {
+            display: flex;
+            gap: 60px;
+            margin-top: 40px;
+            align-items: flex-start;
+        }
+
+        .contact-form-container {
+            flex: 1;
+            background-color: rgba(212, 175, 55, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            min-width: 0; /* Prevents flex item overflow */
+        }
+
+        .clickable-images-sidebar {
+            flex: 1;
+            min-width: 0; /* Prevents flex item overflow */
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #d4af37;
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: #d4af37;
+            color: #000;
+            border: none;
+            padding: 16px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            width: 100%;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background-color: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+        }
+
+        /* CLICKABLE IMAGES SECTION - SIDEBAR STYLE */
+        .clickable-images-sidebar .clickable-image-card {
+            background-color: rgba(212, 175, 55, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .clickable-images-sidebar .clickable-image-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .clickable-images-sidebar .clickable-image-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .clickable-images-sidebar .clickable-img {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .clickable-images-sidebar .clickable-image-card:hover .clickable-img {
+            border-color: #d4af37;
+            transform: scale(1.05);
+        }
+
+        .clickable-images-sidebar .clickable-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .clickable-images-sidebar .clickable-image-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .click-instruction {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            color: #d4af37;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        /* CONTACT FORM STYLES */
+        .contact-form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* STORE INFO SECTION */
+        .store-info-section {
+            margin-bottom: 80px;
+            background-color: rgba(212, 175, 55, 0.05);
+            padding: 50px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .store-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .store-info-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .store-info-icon {
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .store-info-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .store-info-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* MAP SECTION */
+        .map-section {
+            margin-bottom: 80px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background-color: rgba(212, 175, 55, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #aaa;
+        }
+
+        .map-placeholder i {
+            font-size: 60px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #3d0a49;
+            padding: 80px 50px 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 100px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: #d4af37;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .footer-logo h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: #fff;
+        }
+
+        .footer-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #d4af37;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #d4af37;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-links a:hover {
+            color: #d4af37;
+            padding-left: 10px;
+        }
+
+        .footer-links a::before {
+            content: '→';
+            position: absolute;
+            left: -15px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover::before {
+            left: 0;
+            opacity: 1;
+        }
+
+        .footer-info p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            color: #aaa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .footer-info i {
+            color: #d4af37;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: #777;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-bottom i {
+            color: #d4af37;
+            margin: 0 5px;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ANIMATION CLASSES */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-text.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 1024px) {
+            .header {
+                padding: 15px 30px;
+            }
+
+            .main-nav {
+                gap: 25px;
+            }
+
+            .page-hero {
+                height: 350px;
+            }
+
+            .page-hero-title {
+                font-size: 36px;
+                letter-spacing: 4px;
+            }
+
+            .breadcrumb, .page-content {
+                padding: 20px 30px;
+            }
+
+            .horizontal-contact-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .contact-form-container, .clickable-images-sidebar {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 130px;
+            }
+
+            .header {
+                flex-direction: row;
+                padding: 15px 20px;
+                gap: 15px;
+                justify-content: space-between;
+            }
+
+            .logo-container {
+                width: auto;
+                justify-content: flex-start;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .main-nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .page-hero {
+                height: 300px;
+            }
+
+            .page-hero-title {
+                font-size: 32px;
+                letter-spacing: 3px;
+            }
+
+            .page-hero-subtitle {
+                font-size: 16px;
+                letter-spacing: 2px;
+            }
+
+            .breadcrumb, .page-content {
+                padding: 15px 20px;
+            }
+
+            .contact-form-container {
+                padding: 30px;
+            }
+
+            .store-info-section {
+                padding: 40px 30px;
+            }
+
+            .clickable-images-sidebar .clickable-img {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 160px;
+            }
+
+            .header {
+                padding: 10px 15px;
+            }
+
+            .page-hero {
+                height: 250px;
+            }
+
+            .page-hero-title {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
+
+            .page-hero-subtitle {
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+
+            .contact-form-container {
+                padding: 20px;
+            }
+
+            .clickable-images-sidebar .clickable-img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .store-info-section {
+                padding: 30px 20px;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header" style="background-color: #000000;">
+        <div class="logo-container">
+            
+            <h1 class="title">Vivaha Jewellery</h1>
+        </div>
+       
+        <nav class="main-nav">
+              <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+             <a href="g chain.html">Chain</a>
+              <a href="g earring.html">Earrings</a>
+               <a href="g ring.html">Ring</a>
+            
+            <a href="contact.html">Contact</a>
+        </nav>
+        
+        <!-- Mobile Menu Button -->
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+         <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+             <a href="g chain.html">Chain</a>
+              <a href="g earring.html">Earrings</a>
+               <a href="g ring.html">Ring</a>
+            
+            <a href="contact.html">Contact</a>
+        
+    </div>
+
+    <!-- PAGE HERO SECTION -->
+    <section class="page-hero">
+        <img src="https://www.kalyanjewellers.net/blog/wp-content/uploads/2024/03/temple-jewellery-the-timeless-classic.jpg" 
+             alt="Contact Vivaha Jewellery" class="page-hero-image">
+        
+        <div class="page-hero-content">
+            <h1 class="page-hero-title animate-text">Contact Us</h1>
+            <div class="page-hero-subtitle animate-text delay-1">
+                Get in Touch with Vivaha Jewellery | Your Trusted Jewelry Store in Erode
+            </div>
+        </div>
+</section>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+        <!-- CONTACT SECTION -->
+        <section class="contact-section animate-on-scroll">
+            <h2 class="section-title animate-text" style="text-align: center;">Contact Our Jewelry Store</h2>
+           
+            <!-- Horizontal Container for Form and Clickable Images -->
+            <div class="horizontal-contact-container">
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h3 class="contact-form-title">Send Us a Message</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Phone number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" placeholder="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="message">Your Message</label>
+                            <textarea id="message" class="form-control" placeholder="Tell us about your jewelry requirements, inquiries, or questions..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                
+                <!-- Clickable Images Sidebar -->
+                <div class="clickable-images-sidebar">
+                    <!-- WhatsApp Clickable Image -->
+                    <div class="clickable-image-card" id="whatsapp-img">
+                        <div class="clickable-img">
+                            <img src="https://i.pinimg.com/474x/ea/ef/ca/eaefcad3d9695ae94098674193faf554.jpg" alt="WhatsApp Logo">
+                        </div>
+                        <h3 class="clickable-image-title">WhatsApp</h3>
+                       
+                    </div>
+                    
+                    <!-- Phone Clickable Image -->
+                    <div class="clickable-image-card" id="phone-img">
+                        <div class="clickable-img">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5kI-33wu7evbFveZT3rOWNRIpqns65z-0rA&s" alt="Phone Icon">
+                        </div>
+                        <h3 class="clickable-image-title">Phone Call</h3>
+                        
+                    </div>
+                    
+                    <!-- Instagram Clickable Image -->
+                    <div class="clickable-image-card" id="instagram-img">
+                        <div class="clickable-img">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram Logo">
+                        </div>
+                        <h3 class="clickable-image-title">Instagram</h3>
+                      
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STORE INFO SECTION -->
+        <section class="store-info-section animate-on-scroll">
+            <h2 class="section-title animate-text" style="text-align: center;">Visit Our Store</h2>
+            <div class="store-info-grid">
+                <div class="store-info-card">
+                    <div class="store-info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="store-info-title">Store Location</h3>
+                    <p class="store-info-text">
+                        123 Main Street, Erode<br>
+                        Tamil Nadu 638001<br>
+                        Near Town Hall
+                    </p>
+                </div>
+                
+                <div class="store-info-card">
+                    <div class="store-info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="store-info-title">Business Hours</h3>
+                    <p class="store-info-text">
+                        Monday - Saturday: 10:00 AM - 8:00 PM<br>
+                        Sunday: 11:00 AM - 6:00 PM<br>
+                        Open on all public holidays
+                    </p>
+                </div>
+                
+                <div class="store-info-card">
+                    <div class="store-info-icon">
+                        <i class="fas fa-phone-volume"></i>
+                    </div>
+                    <h3 class="store-info-title">Contact Details</h3>
+                    <p class="store-info-text">
+                        Phone: +91 6380704224<br>
+                        Email: info@vivahajewellery.com<br>
+                        Emergency: +91 6380704224
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAP SECTION -->
+       <section class="map-section animate-on-scroll">
+    <h2 class="section-title animate-text" style="text-align: center;">Find Us on Map</h2>
+    <div class="map-container">
+        <!-- Google Maps Embed for  Vivaha Jewellery, Erode -->
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.7521442067614!2d77.73678257486544!3d11.006621389175063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba95dea9533ca3f%3A0xe7c0b81c97c563b9!2sRD%20Vivaha%20Jewellery!5e0!3m2!1sen!2sin!4v1697723456789" 
+            width="100%" 
+            height="400" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="background-color: #340e3d;">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <img src="img/logo.png" alt="RD Vivaha Jewellery Logo">
+                    <h3>Vivaha Jewellery</h3>
+                </div>
+                <p class="footer-description">Since 1995, providing exquisite and authentic jewelry  with unmatched craftsmanship and purity.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="g chain.html">Chain</a></li>
+            <li><a href="g earring.html">Earring</a></li>
+            <li><a href="g ring.html">Ring</a></li>
+            <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4 class="footer-title">Store Information</h4>
+                <div class="footer-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Main Street, Erode, Tamil Nadu 638001</p>
+                    <p><i class="fas fa-phone"></i> +91 6380704224</p>
+                    <p><i class="fas fa-envelope"></i> info@vivahajewellery.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 10:00 AM - 8:00 PM<br>Sun: 11:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Vivaha Jewellery. All Rights Reserved. | Designed with <i class="fas fa-heart"></i> for Jewelry Lovers</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileNav = document.querySelector('.mobile-nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Mobile Dropdown Toggle
+        const mobileDropdowns = document.querySelectorAll('.mobile-dropdown > a');
+
+        mobileDropdowns.forEach(dropdown => {
+            dropdown.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const parent = dropdown.parentElement;
+                    parent.classList.toggle('active');
+                }
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    
+                    // Animate child elements with delay classes
+                    const textElements = entry.target.querySelectorAll('.animate-text');
+                    textElements.forEach((element, index) => {
+                        setTimeout(() => {
+                            element.classList.add('animated');
+                        }, index * 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animate-on-scroll class
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        mobileNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate hero section immediately
+            const heroSection = document.querySelector('.page-hero');
+            heroSection.classList.add('animated');
+            
+            // Animate hero text with delays
+            const heroTexts = heroSection.querySelectorAll('.animate-text');
+            heroTexts.forEach((text, index) => {
+                setTimeout(() => {
+                    text.classList.add('animated');
+                }, index * 500);
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.header') && !e.target.closest('.mobile-nav')) {
+                mobileNav.classList.remove('active');
+            }
+        });
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Here you would typically send this data to a server
+            // For demo purposes, we'll just show an alert
+            alert(`Thank you ${name}! Your message has been sent. We'll contact you at ${phone} or ${email} soon.`);
+            
+            // Reset form
+            contactForm.reset();
+        });
+
+        // CLICK FUNCTIONALITY FOR IMAGES
+        // WhatsApp Image Click
+        document.getElementById('whatsapp-img').addEventListener('click', function() {
+            // Replace with your actual WhatsApp number (with country code, without +)
+            const phoneNumber = '919876543210';
+            window.open(`https://wa.me/${phoneNumber}`, '_blank');
+        });
+
+        // Phone Image Click
+        document.getElementById('phone-img').addEventListener('click', function() {
+            // Replace with your actual phone number
+            const phoneNumber = '+919876543210';
+            window.location.href = `tel:${phoneNumber}`;
+        });
+
+        // Instagram Image Click
+        document.getElementById('instagram-img').addEventListener('click', function() {
+            // Replace with your actual Instagram URL
+            window.open('https://www.instagram.com/', '_blank');
+        });
+
+        // Add hover effects for all clickable images
+        const clickableCards = document.querySelectorAll('.clickable-image-card');
+        clickableCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+            
+            // Add pointer cursor
+            card.style.cursor = 'pointer';
+        });
+    </script>
+</body>
+</html>

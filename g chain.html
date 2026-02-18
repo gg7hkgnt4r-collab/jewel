@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivaha Jewellery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            padding-top: 80px;
+            background-color: #2e1133;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* HEADER STYLES */
+        .header {
+            background-color: black;
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .title {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* NAVIGATION STYLES */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease;
+            letter-spacing: 0.5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .main-nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Underline effect on hover */
+        .main-nav a:not(.dropdown > a)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:not(.dropdown > a):hover::after {
+            width: 100%;
+        }
+
+        /* DROPDOWN STYLES */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #000;
+            min-width: 180px;
+            box-shadow: 0px 8px 16px 0px rgba(212, 175, 55, 0.2);
+            z-index: 1001;
+            padding: 10px 0;
+            top: 100%;
+            left: 0;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: #d4af37;
+            padding-left: 25px;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown > a::after {
+            content: " ▼";
+            font-size: 0.7rem;
+            margin-left: 5px;
+            color: #d4af37;
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.98);
+            z-index: 999;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 16px;
+        }
+
+        .mobile-dropdown > a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-dropdown-content {
+            display: none;
+            padding-left: 20px;
+        }
+
+        .mobile-dropdown.active .mobile-dropdown-content {
+            display: block;
+        }
+
+        /* PAGE HERO SECTION */
+        .page-hero {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .page-hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .page-hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 100%;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .page-hero-title {
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            text-transform: uppercase;
+            color: #d4af37;
+        }
+
+        .page-hero-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* BREADCRUMB NAVIGATION */
+        .breadcrumb {
+            padding: 20px 50px;
+            background-color: rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .breadcrumb-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .breadcrumb-links a {
+            color: #d4af37;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb-links a:hover {
+            color: #fff;
+        }
+
+        .breadcrumb-links span {
+            margin: 0 5px;
+        }
+
+        /* PAGE CONTENT */
+        .page-content {
+            padding: 0 50px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* FILTERS SECTION */
+        .filters-section {
+            margin-bottom: 60px;
+            background-color: rgba(212, 175, 55, 0.05);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 400;
+            color: #d4af37;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background-color: #d4af37;
+            bottom: 0;
+            left: 0;
+        }
+
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: #aaa;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: #fff;
+        }
+
+        .filter-btn.active {
+            background-color: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+        }
+
+        /* PRODUCTS GRID */
+        .products-section {
+            margin-bottom: 80px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background-color: rgba(212, 175, 55, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #d4af37;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.8));
+            z-index: 1;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .product-weight {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            color: #d4af37;
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-btn {
+            flex: 1;
+            background-color: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .view-btn:hover {
+            background-color: #d4af37;
+            color: #000;
+        }
+
+        .inquiry-btn {
+            flex: 1;
+            background-color: #d4af37;
+            border: 1px solid #d4af37;
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .inquiry-btn:hover {
+            background-color: transparent;
+            color: #d4af37;
+        }
+
+        /* GOLD INFO SECTION */
+        .gold-info-section {
+            margin-bottom: 80px;
+            background-color: rgba(212, 175, 55, 0.05);
+            padding: 50px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .gold-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .gold-info-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .gold-info-icon {
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .gold-info-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .gold-info-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 60px;
+        }
+
+        .pagination-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: #aaa;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .pagination-btn:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: #fff;
+        }
+
+        .pagination-btn.active {
+            background-color: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+        }
+
+        /* CTA SECTION */
+        .page-cta {
+            text-align: center;
+            padding: 80px 50px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-top: 80px;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .cta-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #d4af37;
+            color: #000;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            border: 2px solid #d4af37;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: #d4af37;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #3d0a49;
+            padding: 80px 50px 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 100px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: #d4af37;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .footer-logo h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: #fff;
+        }
+
+        .footer-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #d4af37;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #d4af37;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-links a:hover {
+            color: #d4af37;
+            padding-left: 10px;
+        }
+
+        .footer-links a::before {
+            content: '→';
+            position: absolute;
+            left: -15px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover::before {
+            left: 0;
+            opacity: 1;
+        }
+
+        .footer-info p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            color: #aaa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .footer-info i {
+            color: #d4af37;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: #777;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-bottom i {
+            color: #d4af37;
+            margin: 0 5px;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ANIMATION CLASSES */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-text.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 1024px) {
+            .header {
+                padding: 15px 30px;
+            }
+
+            .main-nav {
+                gap: 25px;
+            }
+
+            .page-hero {
+                height: 350px;
+            }
+
+            .page-hero-title {
+                font-size: 36px;
+                letter-spacing: 4px;
+            }
+
+            .breadcrumb, .page-content {
+                padding: 20px 30px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 30px;
+            }
+
+            .gold-info-section {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 130px;
+            }
+
+            .header {
+                flex-direction: row;
+                padding: 15px 20px;
+                gap: 15px;
+                justify-content: space-between;
+            }
+
+            .logo-container {
+                width: auto;
+                justify-content: flex-start;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .main-nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .page-hero {
+                height: 300px;
+            }
+
+            .page-hero-title {
+                font-size: 32px;
+                letter-spacing: 3px;
+            }
+
+            .page-hero-subtitle {
+                font-size: 16px;
+                letter-spacing: 2px;
+            }
+
+            .breadcrumb, .page-content {
+                padding: 15px 20px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .filters-container {
+                flex-direction: column;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 25px;
+            }
+
+            .product-image {
+                height: 220px;
+            }
+
+            .gold-info-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .page-cta {
+                padding: 60px 30px;
+            }
+
+            .cta-title {
+                font-size: 32px;
+            }
+
+            .footer {
+                padding: 60px 20px 30px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 160px;
+            }
+
+            .header {
+                padding: 10px 15px;
+            }
+
+            .page-hero {
+                height: 250px;
+            }
+
+            .page-hero-title {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
+
+            .page-hero-subtitle {
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .product-image {
+                height: 200px;
+            }
+
+            .product-info {
+                padding: 20px;
+            }
+
+            .product-title {
+                font-size: 20px;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .gold-info-section {
+                padding: 30px 20px;
+            }
+
+            .page-cta {
+                padding: 40px 20px;
+            }
+
+            .cta-title {
+                font-size: 28px;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header" style="background-color: #000000;">
+        <div class="logo-container">
+         
+            <h1 class="title">Vivaha Jewellery</h1>
+        </div>
+       
+        <nav class="main-nav">
+              <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+             <a href="g chain.html">Chain</a>
+              <a href="g earring.html">Earrings</a>
+               <a href="g ring.html">Ring</a>
+            
+            <a href="contact.html">Contact</a>
+        </nav>
+        
+        <!-- Mobile Menu Button -->
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <!-- HEADER -->
+    <div class="header" style="background-color: black;">
+        <div class="logo-container">
+          
+            <h1 class="title">Vivaha Jewellery</h1>
+        </div>
+       
+        <nav class="main-nav">
+               <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+             <a href="g chain.html">Chain</a>
+              <a href="g earring.html">Earrings</a>
+               <a href="g ring.html">Ring</a>
+            
+            <a href="contact.html">Contact</a>
+        </nav>
+        
+        <!-- Mobile Menu Button -->
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+    <!-- PAGE HERO SECTION -->
+    <section class="page-hero">
+        <img src="img/img1.jpg" 
+             alt="Gold Chain Collection" class="page-hero-image">
+        
+        <div class="page-hero-content">
+            <h1 class="page-hero-title animate-text">Chain Collection</h1>
+            <div class="page-hero-subtitle animate-text delay-1">
+                Exquisite  Chains | Handcrafted with Precision | Timeless Elegance
+            </div>
+        </div>
+    </section>
+
+  
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+        <!-- PRODUCTS GRID -->
+        <section class="products-section animate-on-scroll">
+            <center>
+            <h2 class="section-title animate-text">Our Chain Collection</h2>
+           </center>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card animate-on-scroll" data-category="22k traditional medium">
+               
+                    <div class="product-image">
+                        <img src="img/img2.jpg" 
+                             alt="Classic Rope Chain">
+                    </div>
+                    <div class="product-info">
+            
+                      
+                       
+                        <div class="product-actions">
+                           
+                            <a href="contact.html" class="inquiry-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card animate-on-scroll" data-category="22k modern light">
+           
+                    <div class="product-image">
+                        <img src="img/img3.jpg" 
+                             alt="Cuban Link Chain">
+                    </div>
+                    <div class="product-info">
+         
+                        
+                        
+                        <div class="product-actions">
+                          
+                            <a href="contact.html" class="inquiry-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+               
+                <!-- Product 5 -->
+                <div class="product-card animate-on-scroll" data-category="18k modern light">
+                
+                    <div class="product-image">
+                        <img src="img/img4.png" 
+                             alt="Figaro Chain">
+                    </div>
+                    <div class="product-info">
+                   
+                       
+                       
+                        <div class="product-actions">
+                           
+                            <a href="contact.html" class="inquiry-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card animate-on-scroll" data-category="22k designer medium">
+                   
+                    <div class="product-image">
+                        <img src="img/img5.png" 
+                             alt="Bridal Mangalsutra Chain">
+                    </div>
+                    <div class="product-info">
+  
+                     
+                       
+                        <div class="product-actions">
+                        
+                            <a href="contact.html" class="inquiry-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+              <div class="product-card animate-on-scroll" data-category="22k designer medium">
+                   
+                    <div class="product-image">
+                        <img src="img/img6.png" 
+                             alt="Bridal Mangalsutra Chain">
+                    </div>
+                    <div class="product-info">
+  
+                     
+                       
+                        <div class="product-actions">
+                        
+                            <a href="contact.html" class="inquiry-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                 <div class="product-card animate-on-scroll" data-category="22k designer medium">
+                   
+                    <div class="product-image">
+                        <img src="img/img7.png" 
+                             alt="Bridal Mangalsutra Chain">
+                    </div>
+                    <div class="product-info">
+  
+                     
+                       
+                        <div class="product-actions">
+                        
+                            <a href="contact.html" class="inquiry-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- Product9 -->
+                 <div class="product-card animate-on-scroll" data-category="22k designer medium">
+                   
+                    <div class="product-image">
+                        <img src="img/img8.png" 
+                             alt="Bridal Mangalsutra Chain">
+                    </div>
+                    <div class="product-info">
+  
+                     
+                       
+                        <div class="product-actions">
+                        
+                            <a href="contact.html" class="inquiry-btn">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+           
+        </section>
+
+        <!-- GOLD INFORMATION SECTION -->
+        <section class="gold-info-section animate-on-scroll">
+            <h2 class="section-title animate-text" style="text-align: center;">Why Choose Our Gold Chains?</h2>
+            <div class="gold-info-grid">
+                <div class="gold-info-card animate-on-scroll">
+                    <div class="gold-info-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="gold-info-title">Certified Purity</h3>
+                    <p class="gold-info-text">
+                        All our chains are hallmarked and certified for purity (22K/18K) as per BIS standards, 
+                        ensuring you get genuine with accurate weight and purity.
+                    </p>
+                </div>
+                
+                <div class="gold-info-card animate-on-scroll">
+                    <div class="gold-info-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3 class="gold-info-title">Handcrafted Excellence</h3>
+                    <p class="gold-info-text">
+                        Each chain is meticulously handcrafted by our master artisans with generations of 
+                        experience, ensuring superior quality and intricate detailing.
+                    </p>
+                </div>
+                
+                <div class="gold-info-card animate-on-scroll">
+                    <div class="gold-info-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="gold-info-title">Lifetime Warranty</h3>
+                    <p class="gold-info-text">
+                        We provide lifetime warranty on craftsmanship. Any manufacturing defects will be 
+                        repaired free of charge at our store.
+                    </p>
+                </div>
+                
+                <div class="gold-info-card animate-on-scroll">
+                    <div class="gold-info-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3 class="gold-info-title">Exchange & Buyback</h3>
+                    <p class="gold-info-text">
+                        Enjoy easy exchange options and transparent buyback policies. We offer best-in-market 
+                        exchange rates for your old gold jewelry.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="page-cta animate-on-scroll">
+            <h2 class="cta-title animate-text">Ready to Find Your Perfect Gold Chain?</h2>
+            <p class="cta-text animate-text delay-1">
+                Visit our store in Erode for a personalized consultation. Our experts will help you choose 
+                the perfect gold chain that matches your style, occasion, and budget.
+            </p>
+            <a href="contact.html" class="cta-button animate-text delay-2">Contact Us</a>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="background-color: #340e3d;">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    
+                    <h3>Vivaha Jewellery</h3>
+                </div>
+                <p class="footer-description">Since 1995, providing exquisite and authentic jewelry in Erode with unmatched craftsmanship and purity.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="g chain.html">Chain</a></li>
+            <li><a href="g earring.html">Earring</a></li>
+            <li><a href="g ring.html">Ring</a></li>
+            <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4 class="footer-title">Store Information</h4>
+                <div class="footer-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Main Street, Erode, Tamil Nadu 638001</p>
+                    <p><i class="fas fa-phone"></i> +91 6380704224</p>
+                    <p><i class="fas fa-envelope"></i> info@vivahajewellery.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 10:00 AM - 8:00 PM<br>Sun: 11:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023  Vivaha Jewellery. All Rights Reserved. | Designed with <i class="fas fa-heart"></i> for Jewelry Lovers</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileNav = document.querySelector('.mobile-nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Mobile Dropdown Toggle
+        const mobileDropdowns = document.querySelectorAll('.mobile-dropdown > a');
+
+        mobileDropdowns.forEach(dropdown => {
+            dropdown.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const parent = dropdown.parentElement;
+                    parent.classList.toggle('active');
+                }
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    
+                    // Animate child elements with delay classes
+                    const textElements = entry.target.querySelectorAll('.animate-text');
+                    textElements.forEach((element, index) => {
+                        setTimeout(() => {
+                            element.classList.add('animated');
+                        }, index * 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animate-on-scroll class
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                productCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        const categories = card.getAttribute('data-category').split(' ');
+                        if (categories.includes(filterValue)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        mobileNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate hero section immediately
+            const heroSection = document.querySelector('.page-hero');
+            heroSection.classList.add('animated');
+            
+            // Animate hero text with delays
+            const heroTexts = heroSection.querySelectorAll('.animate-text');
+            heroTexts.forEach((text, index) => {
+                setTimeout(() => {
+                    text.classList.add('animated');
+                }, index * 500);
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.header') && !e.target.closest('.mobile-nav')) {
+                mobileNav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

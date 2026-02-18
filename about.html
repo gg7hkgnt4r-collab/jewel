@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivaha Jewellery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            padding-top: 80px;
+            background-color: #2e1133;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* HEADER STYLES */
+        .header {
+            background-color: black;
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .title {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* NAVIGATION STYLES */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease;
+            letter-spacing: 0.5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .main-nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Underline effect on hover */
+        .main-nav a:not(.dropdown > a)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:not(.dropdown > a):hover::after {
+            width: 100%;
+        }
+
+        /* DROPDOWN STYLES */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #000;
+            min-width: 180px;
+            box-shadow: 0px 8px 16px 0px rgba(212, 175, 55, 0.2);
+            z-index: 1001;
+            padding: 10px 0;
+            top: 100%;
+            left: 0;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: #d4af37;
+            padding-left: 25px;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown > a::after {
+            content: " ▼";
+            font-size: 0.7rem;
+            margin-left: 5px;
+            color: #d4af37;
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.98);
+            z-index: 999;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 16px;
+        }
+
+        .mobile-dropdown > a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-dropdown-content {
+            display: none;
+            padding-left: 20px;
+        }
+
+        .mobile-dropdown.active .mobile-dropdown-content {
+            display: block;
+        }
+
+        /* ABOUT HERO SECTION */
+        .about-hero {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            margin-bottom: 80px;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+
+        .about-hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 100%;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .about-hero-title {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            text-transform: uppercase;
+            color: #d4af37;
+        }
+
+        .about-hero-subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ABOUT CONTENT SECTION */
+        .about-content {
+            padding: 0 50px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-section {
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 400;
+            color: #d4af37;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background-color: #d4af37;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 30px;
+            text-align: center;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .highlight-box {
+            background-color: rgb(55, 18, 69);
+            border-left: 4px solid #d4af37;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 5px;
+        }
+
+        .highlight-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #fff;
+            font-style: italic;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* OUR STORY SECTION */
+        .our-story {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .story-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .story-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .story-content {
+            flex: 1;
+        }
+
+        .story-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #d4af37;
+            margin-bottom: 25px;
+        }
+
+        .story-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        /* VALUES SECTION */
+        .values-section {
+            margin-bottom: 100px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            background-color: rgba(83, 24, 103, 0.05);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 252, 244, 0.749);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .value-icon {
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 25px;
+        }
+
+        .value-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .value-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #aaa;
+        }
+
+      
+       /* TIMELINE SECTION WITH IMAGES */
+.timeline-section {
+    margin-bottom: 100px;
+}
+
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 50px auto 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    width: 3px;
+    background-color: rgba(212, 175, 55, 0.3);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1.5px;
+}
+
+.timeline-item {
+    padding: 20px 40px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+    margin-bottom: 60px;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+}
+
+.timeline-content {
+    background-color: rgba(212, 175, 55, 0.05);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.timeline-item:nth-child(odd) .timeline-content::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #d4af37;
+    border-radius: 50%;
+    top: 50%;
+    right: -10px;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.timeline-item:nth-child(even) .timeline-content::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #d4af37;
+    border-radius: 50%;
+    top: 50%;
+    left: -10px;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.timeline-image {
+    width: 100%;
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    position: relative;
+}
+
+.timeline-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.timeline-image:hover img {
+    transform: scale(1.05);
+}
+
+.timeline-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.7));
+    z-index: 1;
+}
+
+.timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #d4af37;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.timeline-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.timeline-description {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+/* Add decorative lines for timeline */
+.timeline-item:nth-child(odd) .timeline-content::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 2px;
+    background-color: rgba(212, 175, 55, 0.3);
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.timeline-item:nth-child(even) .timeline-content::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 2px;
+    background-color: rgba(212, 175, 55, 0.3);
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Responsive adjustments for timeline with images */
+@media (max-width: 1024px) {
+    .timeline::before {
+        left: 31px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 80px;
+        padding-right: 0;
+    }
+
+    .timeline-item:nth-child(even) {
+        left: 0;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content::after,
+    .timeline-item:nth-child(even) .timeline-content::after {
+        left: -50px;
+        right: auto;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::before,
+    .timeline-item:nth-child(even) .timeline-content::before {
+        left: -40px;
+        right: auto;
+    }
+    
+    .timeline-image {
+        height: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .timeline {
+        max-width: 100%;
+    }
+    
+    .timeline-item {
+        padding-left: 60px;
+        margin-bottom: 40px;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::after,
+    .timeline-item:nth-child(even) .timeline-content::after {
+        left: -40px;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::before,
+    .timeline-item:nth-child(even) .timeline-content::before {
+        left: -30px;
+        width: 30px;
+    }
+    
+    .timeline-image {
+        height: 160px;
+    }
+    
+    .timeline-year {
+        font-size: 24px;
+    }
+    
+    .timeline-title {
+        font-size: 18px;
+    }
+    
+    .timeline-description {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-item {
+        padding-left: 50px;
+        margin-bottom: 30px;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::after,
+    .timeline-item:nth-child(even) .timeline-content::after {
+        left: -35px;
+        width: 15px;
+        height: 15px;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::before,
+    .timeline-item:nth-child(even) .timeline-content::before {
+        left: -25px;
+        width: 25px;
+    }
+    
+    .timeline-image {
+        height: 140px;
+    }
+    
+    .timeline-year {
+        font-size: 22px;
+    }
+    
+    .timeline-title {
+        font-size: 16px;
+    }
+}
+
+        /* CTA SECTION */
+        .about-cta {
+            text-align: center;
+            padding: 80px 50px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-top: 80px;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .cta-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #d4af37;
+            color: #000;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            border: 2px solid #d4af37;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: #d4af37;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #3d0a49;
+            padding: 80px 50px 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 100px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: #d4af37;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .footer-logo h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: #fff;
+        }
+
+        .footer-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #d4af37;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #d4af37;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-links a:hover {
+            color: #d4af37;
+            padding-left: 10px;
+        }
+
+        .footer-links a::before {
+            content: '→';
+            position: absolute;
+            left: -15px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover::before {
+            left: 0;
+            opacity: 1;
+        }
+
+        .footer-info p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            color: #aaa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .footer-info i {
+            color: #d4af37;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: #777;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-bottom i {
+            color: #d4af37;
+            margin: 0 5px;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 1024px) {
+            .header {
+                padding: 15px 30px;
+            }
+
+            .main-nav {
+                gap: 25px;
+            }
+
+            .about-hero {
+                height: 400px;
+            }
+
+            .about-hero-title {
+                font-size: 42px;
+                letter-spacing: 4px;
+            }
+
+            .about-hero-subtitle {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+
+            .about-content {
+                padding: 0 30px 80px;
+            }
+
+            .our-story {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .timeline::before {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 80px;
+                padding-right: 0;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -50px;
+                right: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 130px;
+            }
+
+            .header {
+                flex-direction: row;
+                padding: 15px 20px;
+                gap: 15px;
+                justify-content: space-between;
+            }
+
+            .logo-container {
+                width: auto;
+                justify-content: flex-start;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .main-nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .about-hero {
+                height: 350px;
+            }
+
+            .about-hero-title {
+                font-size: 36px;
+                letter-spacing: 3px;
+            }
+
+            .about-hero-subtitle {
+                font-size: 16px;
+                letter-spacing: 1px;
+            }
+
+            .about-content {
+                padding: 0 20px 60px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .about-text {
+                font-size: 16px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-cta {
+                padding: 60px 30px;
+            }
+
+            .cta-title {
+                font-size: 32px;
+            }
+
+            .cta-text {
+                font-size: 16px;
+            }
+
+            .footer {
+                padding: 60px 20px 30px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 160px;
+            }
+
+            .header {
+                padding: 10px 15px;
+            }
+
+            .about-hero {
+                height: 300px;
+            }
+
+            .about-hero-title {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
+
+            .about-hero-subtitle {
+                font-size: 14px;
+            }
+
+            .about-content {
+                padding: 0 15px 40px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .about-text {
+                font-size: 15px;
+            }
+
+            .highlight-text {
+                font-size: 20px;
+            }
+
+            .story-title {
+                font-size: 26px;
+            }
+
+            .story-text {
+                font-size: 15px;
+            }
+
+            .value-title {
+                font-size: 22px;
+            }
+
+            .member-name {
+                font-size: 20px;
+            }
+
+            .timeline-item {
+                padding-left: 60px;
+            }
+
+            .timeline-year {
+                font-size: 24px;
+            }
+
+            .about-cta {
+                padding: 40px 20px;
+            }
+
+            .cta-title {
+                font-size: 28px;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* ANIMATION CLASSES */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-text.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+        <!-- HEADER -->
+    <div class="header" style="background-color: black;">
+        <div class="logo-container">
+            
+            <h1 class="title">Vivaha Jewellery</h1>
+        </div>
+       
+        <nav class="main-nav">
+              <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+             <a href="g chain.html">Chain</a>
+              <a href="g earring.html">Earrings</a>
+               <a href="g ring.html">Ring</a>
+
+            <a href="contact.html">Contact</a>
+        </nav>
+        
+        <!-- Mobile Menu Button -->
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+        
+        <!-- Mobile Menu Button -->
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+    
+        <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+             <a href="g chain.html">Chain</a>
+              <a href="g earring.html">Earrings</a>
+         
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- ABOUT HERO SECTION -->
+    <section class="about-hero">
+        <img src="img/img1.jpg" width="10%"
+             alt="About Vivaha Jewellery" class="about-hero-image">
+        
+        <div class="about-hero-content">
+            <h1 class="about-hero-title animate-text">About Vivaha Jewellery</h1>
+            <div class="about-hero-subtitle animate-text delay-1">
+                Crafting Timeless Elegance 
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT CONTENT -->
+    <div class="about-content">
+        <!-- INTRODUCTION SECTION -->
+        <section class="about-section animate-on-scroll">
+            <h2 class="section-title animate-text">Our Legacy</h2>
+            <p class="about-text animate-text delay-1">
+             Vivaha Jewellery stands as a symbol of timeless craftsmanship, exceptional quality, and refined elegance.
+            </p>
+            
+            <div class="highlight-box animate-on-scroll">
+                <p class="highlight-text animate-text">
+                    "We don't just sell jewelry; we create heirlooms that tell stories, celebrate love, 
+                    and become cherished family treasures for generations to come."
+                </p>
+            </div>
+            
+           
+        </section>
+
+        <!-- OUR STORY SECTION -->
+        <section class="about-section animate-on-scroll">
+            <div class="our-story">
+                <div class="story-image">
+                    <img src="img/shop.jpeg" 
+                         alt="Our Story - Vivaha Jewellery">
+                </div>
+                <div class="story-content">
+                    <h2 class="story-title animate-text">Our Story</h2>
+                    <p class="story-text animate-text delay-1">
+                      It all began with a simple vision and a deep passion for fine jewellery.
+  Vivaha Jewellery started as a modest establishment with a small team of skilled artisans, driven by an unwavering commitment to purity, perfection, and trust—laying the foundation for a legacy cherished by generations.
+                    </p>
+                    <p class="story-text animate-text delay-2">
+                        Through years of dedication, we have grown from a small family-run business to a premier 
+                        jewelry destination in Tamil Nadu. Each piece we create carries forward our founder's 
+                        philosophy: "Every jewel should tell a story, and every story deserves to be beautiful."
+                    </p>
+                    <p class="story-text animate-text delay-3">
+                        Today, under the guidance of the second generation, we continue to innovate while staying 
+                        true to our roots, blending traditional techniques with modern sensibilities.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR VALUES SECTION -->
+        <section class="values-section animate-on-scroll">
+            <h2 class="section-title animate-text">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="value-title">Purity & Authenticity</h3>
+                    <p class="value-description">
+                        We guarantee 100% purity in all our gold and silver jewelry. Every piece is hallmarked 
+                        and certified, ensuring you receive only the finest quality.
+                    </p>
+                </div>
+                
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3 class="value-title">Master Craftsmanship</h3>
+                    <p class="value-description">
+                        Our skilled artisans, many from families with generations of jewelry-making expertise, 
+                        handcraft each piece with meticulous attention to detail.
+                    </p>
+                </div>
+                
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="value-title">Customer Trust</h3>
+                    <p class="value-description">
+                        For 25+ years, we've built relationships based on trust, transparency, and personalized 
+                        service. Your satisfaction is our greatest achievement.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+     <!-- TIMELINE SECTION -->
+<section class="timeline-section animate-on-scroll">
+    <h2 class="section-title animate-text">Our Journey</h2>
+    <div class="timeline">
+        <div class="timeline-item animate-on-scroll">
+            <div class="timeline-content">
+                <div class="timeline-image">
+                    <img src="img/jewel1.jpeg" 
+                         alt="The Beginning - 1995">
+                </div>
+               
+            </div>
+        </div>
+        
+        <div class="timeline-item animate-on-scroll">
+            <div class="timeline-content">
+                <div class="timeline-image">
+                    <img src="img/j2.png" 
+                         alt="Expansion - 2002">
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="timeline-item animate-on-scroll">
+            <div class="timeline-content">
+                <div class="timeline-image">
+                    <img src="img/j3.png" 
+                         alt="Award Recognition - 2010">
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline-item animate-on-scroll">
+            <div class="timeline-content">
+                <div class="timeline-image">
+                    <img src="img/j4.png" 
+                         alt="Digital Presence - 2018">
+                </div>
+               
+            </div>
+        </div>
+        
+        <div class="timeline-item animate-on-scroll">
+            <div class="timeline-content">
+                <div class="timeline-image">
+                    <img src="img/j5.png" 
+                         alt="25th Anniversary - 2023">
+                </div>
+               
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- CTA SECTION -->
+        <section class="about-cta animate-on-scroll">
+            <h2 class="cta-title animate-text">Visit Our Store</h2>
+            <p class="cta-text animate-text delay-1">
+                Experience the Vivaha difference. Visit our store in Erode to explore our exquisite 
+                collections, meet our expert team, and discover jewelry that tells your unique story.
+            </p>
+            <a href="contact.html" class="cta-button animate-text delay-2">Contact Us</a>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="background-color: #340e3d;">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    
+                    <h3>Vivaha Jewellery</h3>
+                </div>
+                <p class="footer-description">Since 1995, providing exquisite and authentic jewelry in Erode with unmatched craftsmanship and purity.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="g chain.html">Chain</a></li>
+            <li><a href="g earring.html">Earring</a></li>
+            <li><a href="g ring.html">Ring</a></li>
+            <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4 class="footer-title">Store Information</h4>
+                <div class="footer-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Main Street, Erode, Tamil Nadu 638001</p>
+                    <p><i class="fas fa-phone"></i> +91 6380704224</p>
+                    <p><i class="fas fa-envelope"></i> info@vivahajewellery.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 10:00 AM - 8:00 PM<br>Sun: 11:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+        
+      
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileNav = document.querySelector('.mobile-nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Mobile Dropdown Toggle
+        const mobileDropdowns = document.querySelectorAll('.mobile-dropdown > a');
+
+        mobileDropdowns.forEach(dropdown => {
+            dropdown.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const parent = dropdown.parentElement;
+                    parent.classList.toggle('active');
+                }
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    
+                    // Animate child elements with delay classes
+                    const textElements = entry.target.querySelectorAll('.animate-text');
+                    textElements.forEach((element, index) => {
+                        setTimeout(() => {
+                            element.classList.add('animated');
+                        }, index * 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animate-on-scroll class
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        mobileNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate hero section immediately
+            const heroSection = document.querySelector('.about-hero');
+            heroSection.classList.add('animated');
+            
+            // Animate hero text with delays
+            const heroTexts = heroSection.querySelectorAll('.animate-text');
+            heroTexts.forEach((text, index) => {
+                setTimeout(() => {
+                    text.classList.add('animated');
+                }, index * 500);
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.header') && !e.target.closest('.mobile-nav')) {
+                mobileNav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
